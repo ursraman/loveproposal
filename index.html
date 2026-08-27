@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raman ❤️ Bipana</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; overflow:hidden;
+  font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3,#a18cd1);
+  display:flex; align-items:center; justify-content:center; color:#fff;
+}
+.card{
+  width:min(92vw,520px); min-height:520px; padding:34px 25px;
+  border-radius:30px; background:rgba(255,255,255,.16);
+  backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.3);
+  box-shadow:0 20px 70px rgba(70,0,50,.28);
+  text-align:center; position:relative; z-index:2;
+}
+h1{font-size:clamp(30px,8vw,48px);margin:5px 0 10px}
+h2{font-size:28px;margin:10px 0}
+p{font-size:18px;line-height:1.5}
+.heart{font-size:70px;animation:pulse 1s infinite}
+button{
+  border:0;border-radius:999px;padding:15px 25px;font-size:17px;
+  font-weight:800;cursor:pointer;transition:.18s; margin:8px;
+}
+.primary{background:#fff;color:#e83e72}
+.secondary{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.answers{display:grid;gap:12px;margin-top:20px}
+.answer{width:100%;margin:0;background:#fff;color:#b52c65}
+.answer:hover{transform:scale(1.03)}
+.hidden{display:none!important}
+.progress{height:7px;background:rgba(255,255,255,.25);border-radius:10px;overflow:hidden;margin:15px 0 25px}
+.bar{height:100%;width:0;background:#fff;border-radius:10px;transition:.4s}
+#noBtn{position:relative}
+#gameArea{position:relative;min-height:90px}
+.floating{position:fixed;pointer-events:none;animation:floatUp 4s linear forwards;font-size:24px;z-index:1}
+.confetti{position:fixed;top:-20px;font-size:22px;animation:fall 3.5s linear forwards;z-index:5}
+.small{font-size:14px;opacity:.8}
+@keyframes pulse{50%{transform:scale(1.12)}}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="card" id="app"></div>
+
+<script>
+const app=document.getElementById("app");
+let q=0, noCount=0;
+
+const questions=[
+ {q:"Who is most likely to annoy Bipana for the rest of her life? 😈",a:["Raman ❤️","The neighbour 😂","Nobody 😌"]},
+ {q:"Who secretly thinks Bipana is ridiculously cute? 🥹",a:["Raman ❤️","Her mom 😄","Everyone"]},
+ {q:"What is Raman's biggest problem? 🤔",a:["He loves Bipana too much ❤️","He is too handsome 😎","He needs more sleep 😂"]}
+];
+
+function home(){
+ app.innerHTML=`<div class="heart">❤️</div>
+ <h1>Hey Bipana! 👀</h1>
+ <p>Raman has prepared a very important game for you.</p>
+ <p><b>Warning:</b> It may contain nonsense, romance and one very suspicious question. 😂</p>
+ <button class="primary" onclick="start()">START GAME 🎮</button>
+ <p class="small">Made with questionable intelligence by Raman 😌</p>`;
+}
+function start(){
+ q=0; showQuestion();
+}
+function showQuestion(){
+ const x=questions[q];
+ app.innerHTML=`<div class="small">QUESTION ${q+1} OF ${questions.length}</div>
+ <div class="progress"><div class="bar" style="width:${(q/questions.length)*100}%"></div></div>
+ <h2>${x.q}</h2><div class="answers">${x.a.map((v,i)=>`<button class="answer" onclick="answer(${i})">${v}</button>`).join("")}</div>`;
+}
+function answer(i){
+ const reactions=[
+ ["Correct! 😎","Hmm... suspicious answer 😂","Nice try 😏"],
+ ["Raman agrees. ❤️","Raman is offended 😂","Raman will investigate this 🤨"],
+ ["THAT is the only acceptable answer! ❤️","Okay... we'll pretend you didn't say that 😂","Raman has entered detective mode 🕵️"]
+ ];
+ alert(reactions[q][i]);
+ q++;
+ if(q<questions.length) showQuestion(); else finalQuestion();
+}
+function finalQuestion(){
+ app.innerHTML=`<div class="heart">🥰</div>
+ <h1>FINAL QUESTION</h1>
+ <p>After all this nonsense...</p>
+ <h2>Will you choose<br>Raman ❤️ forever?</h2>
+ <div id="gameArea">
+   <button class="primary" onclick="yes()">YES ❤️</button>
+   <button id="noBtn" class="secondary" onclick="runAway()">NO 😈</button>
+ </div>
+ <p class="small" id="hint">Choose carefully... 👀</p>`;
+}
+function runAway(){
+ noCount++;
+ const b=document.getElementById("noBtn");
+ const maxX=Math.max(20,window.innerWidth-150);
+ const maxY=Math.max(20,window.innerHeight-80);
+ b.style.position="fixed";
+ b.style.left=Math.random()*maxX+"px";
+ b.style.top=Math.random()*maxY+"px";
+ b.style.transform=`rotate(${Math.random()*40-20}deg) scale(${Math.max(.7,1-noCount*.04)})`;
+ document.getElementById("hint").textContent=
+   noCount<3 ? "😂 Nice try! The NO button has other plans..." :
+   noCount<7 ? "🏃‍♀️ Faster! But you're not escaping Raman!" :
+   "😭 At this point, even the button wants you to say YES!";
+}
+function yes(){
+ app.innerHTML=`<div class="heart">💖</div>
+ <h1>YAAAAAY! 🎉</h1>
+ <h2>Correct Answer! ❤️</h2>
+ <p>Bipana, congratulations...</p>
+ <p><b>You are officially stuck with Raman. 😂❤️</b></p>
+ <p>No refunds. No exchanges. Lifetime warranty. 😌</p>
+ <h2>Raman ❤️ Bipana</h2>
+ <button class="primary" onclick="celebrate()">CELEBRATE 🥳</button>`;
+ celebrate();
+}
+function celebrate(){
+ for(let i=0;i<55;i++){
+   setTimeout(()=>{
+    const e=document.createElement("div"); e.className="confetti";
+    e.textContent=["❤️","💖","💕","✨","🎉","🥰"][Math.floor(Math.random()*6)];
+    e.style.left=Math.random()*100+"vw";
+    e.style.animationDuration=(2+Math.random()*3)+"s";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),5500);
+   },i*45);
+ }
+}
+home();
+</script>
+</body>
+</html>
